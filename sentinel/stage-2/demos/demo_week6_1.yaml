@@ -1,0 +1,30 @@
+# spring.cloud.sentinel 核心配置示例
+# 文件名：demo_week6_1.yaml
+# 说明：Spring Cloud Alibaba Sentinel 完整配置参考
+
+spring:
+  cloud:
+    sentinel:
+      transport:
+        # Sentinel Dashboard 地址
+        dashboard: localhost:8080
+        # 应用与 Dashboard 通信端口（默认 8719，冲突时自动 +1）
+        port: 8719
+      # 应用启动时主动连接 Dashboard，不等第一次请求触发
+      eager: true
+      # 关闭 Web 上下文统一收敛，支持链路模式流控
+      web-context-unify: false
+      # 过滤器顺序（默认 Integer.MIN_VALUE）
+      filter:
+        order: -100
+        # 排除不需要保护的 URL（健康检查、actuator 等）
+        url-patterns: /*
+        url-exclusions: /actuator/**,/health
+
+feign:
+  sentinel:
+    # 开启 Feign 的 Sentinel 支持
+    enabled: true
+
+# Sentinel 日志目录（可选）
+# csp.sentinel.log.dir: /var/log/sentinel

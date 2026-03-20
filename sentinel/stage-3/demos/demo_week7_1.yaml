@@ -1,0 +1,95 @@
+# Nacos 动态数据源完整配置示例
+# 文件名：demo_week7_1.yaml
+# 说明：演示 Sentinel 集成 Nacos 实现流控、熔断、热点、授权规则的动态推送
+
+spring:
+  application:
+    name: order-service
+
+  cloud:
+    sentinel:
+      transport:
+        dashboard: localhost:8080
+        port: 8719
+      eager: true
+      web-context-unify: false
+
+      # 动态数据源配置
+      datasource:
+
+        # 流控规则
+        flow-rules:
+          nacos:
+            server-addr: localhost:8848
+            namespace: sentinel-rules      # Nacos 命名空间 ID（非名称）
+            group-id: SENTINEL_GROUP
+            data-id: order-service-flow-rules
+            data-type: json
+            rule-type: flow
+
+        # 熔断降级规则
+        degrade-rules:
+          nacos:
+            server-addr: localhost:8848
+            namespace: sentinel-rules
+            group-id: SENTINEL_GROUP
+            data-id: order-service-degrade-rules
+            data-type: json
+            rule-type: degrade
+
+        # 热点参数规则
+        param-flow-rules:
+          nacos:
+            server-addr: localhost:8848
+            namespace: sentinel-rules
+            group-id: SENTINEL_GROUP
+            data-id: order-service-param-flow-rules
+            data-type: json
+            rule-type: param-flow
+
+        # 授权规则
+        authority-rules:
+          nacos:
+            server-addr: localhost:8848
+            namespace: sentinel-rules
+            group-id: SENTINEL_GROUP
+            data-id: order-service-authority-rules
+            data-type: json
+            rule-type: authority
+
+        # 系统保护规则
+        system-rules:
+          nacos:
+            server-addr: localhost:8848
+            namespace: sentinel-rules
+            group-id: SENTINEL_GROUP
+            data-id: order-service-system-rules
+            data-type: json
+            rule-type: system
+
+---
+# Nacos 中存储的流控规则示例（data-id: order-service-flow-rules）
+# 在 Nacos 控制台创建配置，内容如下：
+#
+# [
+#   {
+#     "resource": "/api/order/create",
+#     "grade": 1,
+#     "count": 100,
+#     "strategy": 0,
+#     "controlBehavior": 0,
+#     "clusterMode": false
+#   },
+#   {
+#     "resource": "/api/order/query",
+#     "grade": 1,
+#     "count": 200,
+#     "strategy": 0,
+#     "controlBehavior": 2,
+#     "maxQueueingTimeMs": 500
+#   }
+# ]
+#
+# grade: 1=QPS, 0=线程数
+# strategy: 0=直接, 1=关联, 2=链路
+# controlBehavior: 0=快速失败, 1=Warm Up, 2=排队等待
