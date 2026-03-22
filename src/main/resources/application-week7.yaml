@@ -1,0 +1,80 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: sentinel-demo
+  cloud:
+    sentinel:
+      # Sentinel Dashboard 配置
+      transport:
+        dashboard: localhost:8080
+        port: 8719
+
+      # 动态数据源配置
+      datasource:
+        # 流控规则数据源
+        flow:
+          nacos:
+            server-addr: localhost:8848
+            namespace: sentinel-rules
+            group-id: SENTINEL_GROUP
+            data-id: ${spring.application.name}-flow-rules
+            data-type: json
+            rule-type: flow
+            username: nacos
+            password: nacos
+
+        # 熔断降级规则数据源
+        degrade:
+          nacos:
+            server-addr: localhost:8848
+            namespace: sentinel-rules
+            group-id: SENTINEL_GROUP
+            data-id: ${spring.application.name}-degrade-rules
+            data-type: json
+            rule-type: degrade
+            username: nacos
+            password: nacos
+
+        # 热点参数限流规则数据源
+        param-flow:
+          nacos:
+            server-addr: localhost:8848
+            namespace: sentinel-rules
+            group-id: SENTINEL_GROUP
+            data-id: ${spring.application.name}-param-flow-rules
+            data-type: json
+            rule-type: param-flow
+            username: nacos
+            password: nacos
+
+        # 系统保护规则数据源
+        system:
+          nacos:
+            server-addr: localhost:8848
+            namespace: sentinel-rules
+            group-id: SENTINEL_GROUP
+            data-id: ${spring.application.name}-system-rules
+            data-type: json
+            rule-type: system
+            username: nacos
+            password: nacos
+
+        # 授权规则数据源
+        authority:
+          nacos:
+            server-addr: localhost:8848
+            namespace: sentinel-rules
+            group-id: SENTINEL_GROUP
+            data-id: ${spring.application.name}-authority-rules
+            data-type: json
+            rule-type: authority
+            username: nacos
+            password: nacos
+
+# 日志配置
+logging:
+  level:
+    com.alibaba.csp.sentinel: INFO
+    com.alibaba.nacos: INFO

@@ -10,7 +10,7 @@ import com.alibaba.csp.sentinel.slots.block.flow.FlowRuleManager;
 import java.util.ArrayList;
 import java.util.List;
 
-public class DemoWeek2 {
+public class DemoWeek2FlowControl {
 
     public static final String RESOURCE_FAST_FAIL = "FastFailResource";
     public static final String RESOURCE_WARM_UP   = "WarmUpResource";

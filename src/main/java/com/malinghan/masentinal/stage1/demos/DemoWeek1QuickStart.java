@@ -11,7 +11,7 @@ import com.alibaba.csp.sentinel.slots.block.RuleConstant;
 import com.alibaba.csp.sentinel.slots.block.flow.FlowRule;
 import com.alibaba.csp.sentinel.slots.block.flow.FlowRuleManager;
 
-public class DemoWeek1 {
+public class DemoWeek1QuickStart {
 
     public static final String RESOURCE_NAME= "HelloSentinel";
 

@@ -1,0 +1,25 @@
+
+spring:
+  cloud:
+    compatibility-verifier:
+      enabled: false
+    sentinel:
+      transport:
+        dashboard: localhost:8080
+        port: 8719
+      eager: true
+      web-context-unify: false
+      filter:
+        order: -100
+        url-patterns: /*
+        url-exclusions: /actuator/**,/health
+
+#feign:
+#  sentinel:
+#    # ?? Feign ? Sentinel ??
+#    enabled: true
+
+# Sentinel ????????
+# csp.sentinel.log.dir: /var/log/sentinel
+server:
+  port: 8081
